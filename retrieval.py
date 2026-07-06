@@ -27,3 +27,11 @@ def tokens(text):
         else:
             for i in range(len(word) - 1):
                 yield word[i : i + 2]
+
+
+def chars(text):
+    for word in tokens_by_script(text):
+        if word[0].isascii():
+            yield word
+        else:
+            yield from word
