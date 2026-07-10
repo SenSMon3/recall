@@ -35,3 +35,20 @@ def chars(text):
             yield word
         else:
             yield from word
+
+
+def jsonl(path):
+    rows = {}
+    with Path(path).open(encoding="utf-8-sig") as stream:
+        for number, line in enumerate(stream, 1):
+            if not line.strip():
+                continue
+            try:
+                item = json.loads(line)
+            except ValueError as exc:
+                raise ValueError(f"{path}:{number}: invalid JSON") from exc
+            key = item.get("id") if isinstance(item, dict) else None
+            if not isinstance(key, str) or not key.strip() or key in rows:
+                raise ValueError(f"{path}:{number}: missing or repeated id")
+            rows[key] = item
+    return rows
