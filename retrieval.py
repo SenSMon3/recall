@@ -52,3 +52,15 @@ def jsonl(path):
                 raise ValueError(f"{path}:{number}: missing or repeated id")
             rows[key] = item
     return rows
+
+
+def documents(path):
+    result = {}
+    for key, item in jsonl(path).items():
+        text = item.get("text")
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError(f"{key}: expected text")
+        result[key] = text
+    if not result:
+        raise ValueError("empty corpus")
+    return result
