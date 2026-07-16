@@ -64,3 +64,23 @@ def documents(path):
     if not result:
         raise ValueError("empty corpus")
     return result
+
+
+@dataclass
+class Index:
+    postings: dict
+    lengths: dict
+    mean: float
+    tokenize: Callable[[str], Iterable[str]]
+
+
+def build(docs, tokenize=tokens):
+    postings = defaultdict(dict)
+    lengths = {}
+    for key, text in docs.items():
+        terms = Counter(tokenize(text))
+        lengths[key] = sum(terms.values())
+        for term, count in terms.items():
+            postings[term][key] = count
+    mean = sum(lengths.values()) / len(lengths) if lengths else 0
+    return Index(dict(postings), lengths, mean, tokenize)
