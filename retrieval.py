@@ -84,3 +84,10 @@ def build(docs, tokenize=tokens):
             postings[term][key] = count
     mean = sum(lengths.values()) / len(lengths) if lengths else 0
     return Index(dict(postings), lengths, mean, tokenize)
+
+
+def ranked(scores):
+    return sorted(
+        (key for key, value in scores.items() if value > 0),
+        key=lambda key: (-scores[key], key),
+    )
