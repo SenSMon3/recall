@@ -91,3 +91,17 @@ def ranked(scores):
         (key for key, value in scores.items() if value > 0),
         key=lambda key: (-scores[key], key),
     )
+
+
+def contributions(index, query, k1=1.2, b=0.75):
+    if not 0 <= b <= 1 or not math.isfinite(k1) or k1 <= 0:
+        raise ValueError("need k1 > 0 and 0 <= b <= 1")
+    n = len(index.lengths)
+    for term in sorted(set(index.tokenize(query))):
+        posting = index.postings.get(term, {})
+        df = len(posting)
+        idf = math.log1p((n - df + 0.5) / (df + 0.5))
+        for key, tf in posting.items():
+            length = index.lengths[key] / index.mean
+            denominator = tf + k1 * (1 - b + b * length)
+            yield key, term, idf * (k1 + 1) * tf / denominator
