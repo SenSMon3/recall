@@ -105,3 +105,10 @@ def contributions(index, query, k1=1.2, b=0.75):
             length = index.lengths[key] / index.mean
             denominator = tf + k1 * (1 - b + b * length)
             yield key, term, idf * (k1 + 1) * tf / denominator
+
+
+def bm25(index, query, **kwargs):
+    totals = Counter()
+    for key, _, value in contributions(index, query, **kwargs):
+        totals[key] += value
+    return ranked(totals)
