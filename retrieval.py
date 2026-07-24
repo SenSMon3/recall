@@ -112,3 +112,8 @@ def bm25(index, query, **kwargs):
     for key, _, value in contributions(index, query, **kwargs):
         totals[key] += value
     return ranked(totals)
+
+
+def unit(weights):
+    norm = math.hypot(*weights.values())
+    return {term: value / norm for term, value in weights.items() if value} if norm else {}
