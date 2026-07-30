@@ -127,3 +127,24 @@ def tfidf(index, counts):
             idf = math.log((len(index.lengths) + 1) / (df + 1)) + 1
             weights[term] = (1 + math.log(count)) * idf
     return unit(weights)
+
+
+def vector_index(index):
+    counts = defaultdict(dict)
+    for term, posting in index.postings.items():
+        for key, tf in posting.items():
+            counts[key][term] = tf
+    result = defaultdict(dict)
+    for key, terms in counts.items():
+        for term, weight in tfidf(index, terms).items():
+            result[term][key] = weight
+    return dict(result)
+
+
+def cosine(index, vectors, query):
+    query_vector = tfidf(index, Counter(index.tokenize(query)))
+    scores = Counter()
+    for term, weight in query_vector.items():
+        for key, value in vectors[term].items():
+            scores[key] += weight * value
+    return ranked(scores)
