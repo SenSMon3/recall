@@ -117,3 +117,13 @@ def bm25(index, query, **kwargs):
 def unit(weights):
     norm = math.hypot(*weights.values())
     return {term: value / norm for term, value in weights.items() if value} if norm else {}
+
+
+def tfidf(index, counts):
+    weights = {}
+    for term, count in counts.items():
+        df = len(index.postings.get(term, {}))
+        if df and count > 0:
+            idf = math.log((len(index.lengths) + 1) / (df + 1)) + 1
+            weights[term] = (1 + math.log(count)) * idf
+    return unit(weights)
