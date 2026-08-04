@@ -148,3 +148,17 @@ def cosine(index, vectors, query):
         for key, value in vectors[term].items():
             scores[key] += weight * value
     return ranked(scores)
+
+
+def fuse(*lists, offset=60):
+    if type(offset) is not int or offset < 0:
+        raise ValueError("offset must be a nonnegative integer")
+    scores = Counter()
+    for items in lists:
+        seen = set()
+        for rank, key in enumerate(items, start=1):
+            if key in seen:
+                raise ValueError("a ranked list contains a duplicate")
+            seen.add(key)
+            scores[key] += 1 / (offset + rank)
+    return ranked(scores)
