@@ -162,3 +162,16 @@ def fuse(*lists, offset=60):
             seen.add(key)
             scores[key] += 1 / (offset + rank)
     return ranked(scores)
+
+
+def retriever(docs):
+    pairs = build(docs)
+    singles = build(docs, chars)
+    vectors = vector_index(singles)
+
+    def search(query):
+        words = bm25(pairs, query)
+        vector = cosine(singles, vectors, query)
+        return {"bm25": words, "tfidf": vector, "rrf": fuse(words, vector)}
+
+    return search
