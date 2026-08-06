@@ -1,0 +1,27 @@
+"""Compare recall, reciprocal rank and binary nDCG on the same labelled queries."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from pathlib import Path
+from statistics import fmean
+
+from retrieval import documents, jsonl, retriever
+
+
+def questions(path, docs):
+    rows = jsonl(path)
+    if not rows:
+        raise ValueError("empty question set")
+    for key, item in rows.items():
+        text = item.get("query")
+        expected = item.get("relevant")
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError(f"{key}: missing query")
+        if (not isinstance(expected, list) or not expected
+                or any(not isinstance(v, str) or v not in docs for v in expected)
+                or len(set(expected)) != len(expected)):
+            raise ValueError(f"{key}: expected unique ids present in the corpus")
+    return rows
