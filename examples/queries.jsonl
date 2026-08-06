@@ -1,0 +1,14 @@
+{"id":"q1","query":"中英字幕配对","relevant":["align"]}
+{"id":"q2","query":"字幕时间轴","relevant":["align","clip"]}
+{"id":"q3","query":"ＣＳＶ 乱码","relevant":["csv"]}
+{"id":"q4","query":"工具参数分块","relevant":["events"]}
+{"id":"q5","query":"文件夹里都有啥图","relevant":["preview"]}
+{"id":"q6","query":"找原图和缩略图","relevant":["dupe","preview"]}
+{"id":"q7","query":"缺失节点","relevant":["custom"]}
+{"id":"q8","query":"哪几题改错了","relevant":["labels"]}
+{"id":"q9","query":"比价","relevant":["spot"]}
+{"id":"q10","query":"对齐","relevant":["pack","align"]}
+{"id":"q11","query":"批量改名防止覆盖","relevant":["copy"]}
+{"id":"q12","query":"Ollama 模型提示词","relevant":["model","labels"]}
+{"id":"q13","query":"雷同照片","relevant":["dupe"]}
+{"id":"q14","query":"声音比台词快半秒","relevant":["clip"]}
