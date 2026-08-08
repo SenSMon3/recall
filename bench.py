@@ -25,3 +25,20 @@ def questions(path, docs):
                 or len(set(expected)) != len(expected)):
             raise ValueError(f"{key}: expected unique ids present in the corpus")
     return rows
+
+
+def measure(ranking, truth, k):
+    if type(k) is not int or k < 1 or not truth:
+        raise ValueError("expected k >= 1 and a nonempty truth set")
+    top = ranking[:k]
+    if len(set(top)) != len(top):
+        raise ValueError("duplicate document in top k")
+    wanted = set(truth)
+    ranks = [i for i, key in enumerate(top, 1) if key in wanted]
+    dcg = sum(1 / math.log2(i + 1) for i in ranks)
+    ideal = sum(1 / math.log2(i + 1) for i in range(1, min(k, len(wanted)) + 1))
+    return {
+        "recall": len(ranks) / len(wanted),
+        "rr": 1 / ranks[0] if ranks else 0.0,
+        "ndcg": dcg / ideal,
+    }
