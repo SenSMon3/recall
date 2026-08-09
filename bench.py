@@ -42,3 +42,16 @@ def measure(ranking, truth, k):
         "rr": 1 / ranks[0] if ranks else 0.0,
         "ndcg": dcg / ideal,
     }
+
+
+def evaluate(search, cases, k):
+    rows = []
+    for key, item in cases.items():
+        row = {"id": key, "query": item["query"], "relevant": item["relevant"], "runs": {}}
+        for name, ranking in search(item["query"]).items():
+            row["runs"][name] = {
+                "top": ranking[:k],
+                **measure(ranking, item["relevant"], k),
+            }
+        rows.append(row)
+    return rows
