@@ -55,3 +55,15 @@ def evaluate(search, cases, k):
             }
         rows.append(row)
     return rows
+
+
+def summary(rows):
+    if not rows:
+        raise ValueError("nothing to aggregate")
+    return {
+        name: {
+            score: fmean(row["runs"][name][score] for row in rows)
+            for score in ("recall", "rr", "ndcg")
+        }
+        for name in rows[0]["runs"]
+    }
