@@ -67,3 +67,12 @@ def summary(rows):
         }
         for name in rows[0]["runs"]
     }
+
+
+def differences(rows, a="bm25", b="rrf"):
+    changed = []
+    for row in rows:
+        delta = row["runs"][b]["recall"] - row["runs"][a]["recall"]
+        if delta:
+            changed.append((delta, row["id"]))
+    return sorted(changed)
