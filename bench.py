@@ -76,3 +76,15 @@ def differences(rows, a="bm25", b="rrf"):
         if delta:
             changed.append((delta, row["id"]))
     return sorted(changed)
+
+
+def show(rows, k):
+    lines = [f"{len(rows)} queries · k={k}", "       recall    MRR   nDCG"]
+    for name, scores in summary(rows).items():
+        lines.append(f"{name:<6} {scores['recall']:6.3f} {scores['rr']:6.3f} {scores['ndcg']:6.3f}")
+    for row in rows:
+        run = row["runs"]["rrf"]
+        if run["recall"] < 1:
+            missed = sorted(set(row["relevant"]) - set(run["top"]))
+            lines.append(f"{row['id']} {row['query']} | top {run['top']} | missed {missed}")
+    return "\n".join(lines)
