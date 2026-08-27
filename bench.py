@@ -88,3 +88,27 @@ def show(rows, k):
             missed = sorted(set(row["relevant"]) - set(run["top"]))
             lines.append(f"{row['id']} {row['query']} | top {run['top']} | missed {missed}")
     return "\n".join(lines)
+
+
+def main(argv=None):
+    root = Path(__file__).parent / "examples"
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--docs", type=Path, default=root / "docs.jsonl")
+    cli.add_argument("--queries", type=Path, default=root / "queries.jsonl")
+    cli.add_argument("-k", type=int, default=3)
+    cli.add_argument("--json", action="store_true")
+    args = cli.parse_args(argv)
+    try:
+        docs = documents(args.docs)
+        rows = evaluate(retriever(docs), questions(args.queries, docs), args.k)
+        if args.json:
+            payload = {"k": args.k, "scores": summary(rows), "rows": rows}
+            print(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False))
+        else:
+            print(show(rows, args.k))
+    except (ValueError, OSError) as exc:
+        cli.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()
