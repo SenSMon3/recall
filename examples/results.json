@@ -1,0 +1,529 @@
+{
+  "k": 3,
+  "scores": {
+    "bm25": {
+      "recall": 0.6785714285714286,
+      "rr": 0.6428571428571429,
+      "ndcg": 0.6339290499934552
+    },
+    "tfidf": {
+      "recall": 0.8571428571428571,
+      "rr": 0.8571428571428571,
+      "ndcg": 0.8571428571428571
+    },
+    "rrf": {
+      "recall": 0.8571428571428571,
+      "rr": 0.8214285714285714,
+      "ndcg": 0.8307806966836756
+    }
+  },
+  "rows": [
+    {
+      "id": "q1",
+      "query": "中英字幕配对",
+      "relevant": [
+        "align"
+      ],
+      "runs": {
+        "bm25": {
+          "top": [
+            "align",
+            "clip"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        },
+        "tfidf": {
+          "top": [
+            "align",
+            "clip",
+            "pack"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf": {
+          "top": [
+            "align",
+            "clip",
+            "pack"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "q2",
+      "query": "字幕时间轴",
+      "relevant": [
+        "align",
+        "clip"
+      ],
+      "runs": {
+        "bm25": {
+          "top": [
+            "clip",
+            "align"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        },
+        "tfidf": {
+          "top": [
+            "clip",
+            "align",
+            "csv"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf": {
+          "top": [
+            "clip",
+            "align",
+            "csv"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "q3",
+      "query": "ＣＳＶ 乱码",
+      "relevant": [
+        "csv"
+      ],
+      "runs": {
+        "bm25": {
+          "top": [
+            "csv"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        },
+        "tfidf": {
+          "top": [
+            "csv"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf": {
+          "top": [
+            "csv"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "q4",
+      "query": "工具参数分块",
+      "relevant": [
+        "events"
+      ],
+      "runs": {
+        "bm25": {
+          "top": [
+            "events"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        },
+        "tfidf": {
+          "top": [
+            "events",
+            "spot",
+            "custom"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf": {
+          "top": [
+            "events",
+            "spot",
+            "custom"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "q5",
+      "query": "文件夹里都有啥图",
+      "relevant": [
+        "preview"
+      ],
+      "runs": {
+        "bm25": {
+          "top": [
+            "copy",
+            "preview"
+          ],
+          "recall": 1.0,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        "tfidf": {
+          "top": [
+            "preview",
+            "copy",
+            "dupe"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf": {
+          "top": [
+            "copy",
+            "preview",
+            "dupe"
+          ],
+          "recall": 1.0,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575
+        }
+      }
+    },
+    {
+      "id": "q6",
+      "query": "找原图和缩略图",
+      "relevant": [
+        "dupe",
+        "preview"
+      ],
+      "runs": {
+        "bm25": {
+          "top": [
+            "dupe",
+            "preview"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        },
+        "tfidf": {
+          "top": [
+            "dupe",
+            "preview",
+            "spot"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf": {
+          "top": [
+            "dupe",
+            "preview",
+            "spot"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "q7",
+      "query": "缺失节点",
+      "relevant": [
+        "custom"
+      ],
+      "runs": {
+        "bm25": {
+          "top": [
+            "custom",
+            "spot"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        },
+        "tfidf": {
+          "top": [
+            "custom",
+            "spot",
+            "clip"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf": {
+          "top": [
+            "custom",
+            "spot",
+            "clip"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "q8",
+      "query": "哪几题改错了",
+      "relevant": [
+        "labels"
+      ],
+      "runs": {
+        "bm25": {
+          "top": [],
+          "recall": 0.0,
+          "rr": 0.0,
+          "ndcg": 0.0
+        },
+        "tfidf": {
+          "top": [
+            "labels"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf": {
+          "top": [
+            "labels"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "q9",
+      "query": "比价",
+      "relevant": [
+        "spot"
+      ],
+      "runs": {
+        "bm25": {
+          "top": [],
+          "recall": 0.0,
+          "rr": 0.0,
+          "ndcg": 0.0
+        },
+        "tfidf": {
+          "top": [
+            "spot",
+            "labels"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf": {
+          "top": [
+            "spot",
+            "labels"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "query": "对齐",
+      "relevant": [
+        "pack",
+        "align"
+      ],
+      "runs": {
+        "bm25": {
+          "top": [
+            "pack"
+          ],
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.6131471927654584
+        },
+        "tfidf": {
+          "top": [
+            "pack",
+            "align"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf": {
+          "top": [
+            "pack",
+            "align"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "q11",
+      "query": "批量改名防止覆盖",
+      "relevant": [
+        "copy"
+      ],
+      "runs": {
+        "bm25": {
+          "top": [
+            "csv",
+            "copy"
+          ],
+          "recall": 1.0,
+          "rr": 0.5,
+          "ndcg": 0.6309297535714575
+        },
+        "tfidf": {
+          "top": [
+            "copy",
+            "csv"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf": {
+          "top": [
+            "copy",
+            "csv"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "q12",
+      "query": "Ollama 模型提示词",
+      "relevant": [
+        "model",
+        "labels"
+      ],
+      "runs": {
+        "bm25": {
+          "top": [
+            "labels",
+            "model"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        },
+        "tfidf": {
+          "top": [
+            "labels",
+            "model",
+            "clip"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        },
+        "rrf": {
+          "top": [
+            "labels",
+            "model",
+            "clip"
+          ],
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    },
+    {
+      "id": "q13",
+      "query": "雷同照片",
+      "relevant": [
+        "dupe"
+      ],
+      "runs": {
+        "bm25": {
+          "top": [],
+          "recall": 0.0,
+          "rr": 0.0,
+          "ndcg": 0.0
+        },
+        "tfidf": {
+          "top": [
+            "copy",
+            "clip",
+            "align"
+          ],
+          "recall": 0.0,
+          "rr": 0.0,
+          "ndcg": 0.0
+        },
+        "rrf": {
+          "top": [
+            "copy",
+            "clip",
+            "align"
+          ],
+          "recall": 0.0,
+          "rr": 0.0,
+          "ndcg": 0.0
+        }
+      }
+    },
+    {
+      "id": "q14",
+      "query": "声音比台词快半秒",
+      "relevant": [
+        "clip"
+      ],
+      "runs": {
+        "bm25": {
+          "top": [
+            "align"
+          ],
+          "recall": 0.0,
+          "rr": 0.0,
+          "ndcg": 0.0
+        },
+        "tfidf": {
+          "top": [
+            "labels",
+            "align"
+          ],
+          "recall": 0.0,
+          "rr": 0.0,
+          "ndcg": 0.0
+        },
+        "rrf": {
+          "top": [
+            "align",
+            "labels"
+          ],
+          "recall": 0.0,
+          "rr": 0.0,
+          "ndcg": 0.0
+        }
+      }
+    }
+  ]
+}
