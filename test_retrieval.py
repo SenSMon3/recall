@@ -12,3 +12,8 @@ ROOT = Path(__file__).parent / "examples"
 
 def test_normalize():
     assert r.normalize("　ＣＳＶ \t  转换\n") == "csv 转换"
+
+
+def test_tokens():
+    assert list(r.tokens("图，画板 SSE解析器")) == ["图", "画板", "sse", "解析", "析器"]
+    assert list(r.tokens("///")) == []
