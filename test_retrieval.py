@@ -17,3 +17,7 @@ def test_normalize():
 def test_tokens():
     assert list(r.tokens("图，画板 SSE解析器")) == ["图", "画板", "sse", "解析", "析器"]
     assert list(r.tokens("///")) == []
+
+
+def test_characters():
+    assert list(r.chars("7天前 VTT")) == ["7", "天", "前", "vtt"]
