@@ -21,3 +21,9 @@ def test_tokens():
 
 def test_characters():
     assert list(r.chars("7天前 VTT")) == ["7", "天", "前", "vtt"]
+
+
+def test_bom(tmp_path):
+    p = tmp_path / "docs"
+    p.write_text('\n{"id":"1","text":"ok"}\n', encoding="utf-8-sig")
+    assert r.documents(p) == {"1": "ok"}
