@@ -27,3 +27,11 @@ def test_bom(tmp_path):
     p = tmp_path / "docs"
     p.write_text('\n{"id":"1","text":"ok"}\n', encoding="utf-8-sig")
     assert r.documents(p) == {"1": "ok"}
+
+
+@pytest.mark.parametrize("last", ['{"id":"a"}', 'null', 'not-json'])
+def test_duplicate(tmp_path, last):
+    p = tmp_path / "examples"
+    p.write_text('{"id":"a"}\n' + last)
+    with pytest.raises(ValueError, match=":2:"):
+        r.jsonl(p)
