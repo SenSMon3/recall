@@ -35,3 +35,10 @@ def test_duplicate(tmp_path, last):
     p.write_text('{"id":"a"}\n' + last)
     with pytest.raises(ValueError, match=":2:"):
         r.jsonl(p)
+
+
+def test_postings():
+    index = r.build({"a": "one two one", "b": "two"})
+    assert index.postings["one"] == {"a": 2}
+    assert index.postings["two"] == {"a": 1, "b": 1}
+    assert index.mean == 2
