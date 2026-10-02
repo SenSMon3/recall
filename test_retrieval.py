@@ -42,3 +42,9 @@ def test_postings():
     assert index.postings["one"] == {"a": 2}
     assert index.postings["two"] == {"a": 1, "b": 1}
     assert index.mean == 2
+
+
+def test_ties():
+    assert r.ranked({"z": 3, "a": 3, "b": 0, "c": 4}) == ["c", "a", "z"]
+    for docs in ({"a": "x", "b": "x"}, {"b": "x", "a": "x"}):
+        assert r.bm25(r.build(docs), "x") == ["a", "b"]
