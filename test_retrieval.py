@@ -48,3 +48,10 @@ def test_ties():
     assert r.ranked({"z": 3, "a": 3, "b": 0, "c": 4}) == ["c", "a", "z"]
     for docs in ({"a": "x", "b": "x"}, {"b": "x", "a": "x"}):
         assert r.bm25(r.build(docs), "x") == ["a", "b"]
+
+
+def test_bm25_value():
+    index = r.build({"a": "one one", "b": "two three"})
+    rows = list(r.contributions(index, "one one"))
+    assert len(rows) == 1 and rows[0][:2] == ("a", "one")
+    assert rows[0][2] == pytest.approx(math.log(2) * 4.4 / 3.2)
