@@ -55,3 +55,11 @@ def test_bm25_value():
     rows = list(r.contributions(index, "one one"))
     assert len(rows) == 1 and rows[0][:2] == ("a", "one")
     assert rows[0][2] == pytest.approx(math.log(2) * 4.4 / 3.2)
+
+
+def test_length():
+    index = r.build({"short": "a", "long": "a b c d"})
+    assert r.bm25(index, "a") == ["short", "long"]
+    assert r.bm25(index, "a", b=0) == ["long", "short"]
+    with pytest.raises(ValueError):
+        r.bm25(index, "a", k1=0)
