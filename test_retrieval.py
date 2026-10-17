@@ -63,3 +63,9 @@ def test_length():
     assert r.bm25(index, "a", b=0) == ["long", "short"]
     with pytest.raises(ValueError):
         r.bm25(index, "a", k1=0)
+
+
+def test_unknown():
+    search = r.retriever({"a": "hello", "b": "世界"})
+    assert all(not hits for hits in search("unknown").values())
+    assert r.unit({}) == r.unit({"a": 0}) == {}
