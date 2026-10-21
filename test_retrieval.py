@@ -69,3 +69,9 @@ def test_unknown():
     search = r.retriever({"a": "hello", "b": "世界"})
     assert all(not hits for hits in search("unknown").values())
     assert r.unit({}) == r.unit({"a": 0}) == {}
+
+
+def test_unit():
+    assert r.unit({"a": 3, "b": 4, "c": 0}) == pytest.approx({"a": 0.6, "b": 0.8})
+    index = r.build({"one": "one"})
+    assert r.tfidf(index, {"one": 5, "gone": 1}) == {"one": 1}
