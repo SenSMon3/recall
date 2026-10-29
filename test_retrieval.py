@@ -75,3 +75,16 @@ def test_unit():
     assert r.unit({"a": 3, "b": 4, "c": 0}) == pytest.approx({"a": 0.6, "b": 0.8})
     index = r.build({"one": "one"})
     assert r.tfidf(index, {"one": 5, "gone": 1}) == {"one": 1}
+
+
+def test_dense_reference():
+    docs = {"a": "a a a c", "b": "b d", "c": "c a d", "d": "x"}
+    index = r.build(docs)
+    vectors = r.vector_index(index)
+    for query in ["a b", "a a d", "b c", "d x", "nothing"]:
+        q = r.tfidf(index, r.Counter(query.split()))
+        scores = {}
+        for k, text in docs.items():
+            doc = r.tfidf(index, r.Counter(text.split()))
+            scores[k] = sum(val * doc.get(t, 0) for t, val in q.items())
+        assert r.cosine(index, vectors, query) == r.ranked(scores)
