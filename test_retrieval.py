@@ -88,3 +88,8 @@ def test_dense_reference():
             doc = r.tfidf(index, r.Counter(text.split()))
             scores[k] = sum(val * doc.get(t, 0) for t, val in q.items())
         assert r.cosine(index, vectors, query) == r.ranked(scores)
+
+
+def test_rrf_overlap():
+    assert r.fuse(["x", "y"], ["z", "y"]) == ["y", "x", "z"]
+    assert r.fuse(["a", "b"], ["b", "a"]) == ["a", "b"]
