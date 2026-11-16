@@ -93,3 +93,11 @@ def test_dense_reference():
 def test_rrf_overlap():
     assert r.fuse(["x", "y"], ["z", "y"]) == ["y", "x", "z"]
     assert r.fuse(["a", "b"], ["b", "a"]) == ["a", "b"]
+
+
+def test_invalid_rankings():
+    with pytest.raises(ValueError):
+        r.fuse(["x", "x"])
+    with pytest.raises(ValueError):
+        r.fuse([], offset=-1)
+    assert r.fuse() == []
