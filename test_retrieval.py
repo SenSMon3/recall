@@ -101,3 +101,11 @@ def test_invalid_rankings():
     with pytest.raises(ValueError):
         r.fuse([], offset=-1)
     assert r.fuse() == []
+
+
+def test_references(tmp_path):
+    p = tmp_path / "q"
+    for refs in [[], ["bad"], ["a", "a"]]:
+        p.write_text(json.dumps({"id": "q", "query": "a", "relevant": refs}))
+        with pytest.raises(ValueError):
+            bench.questions(p, {"a": "a"})
