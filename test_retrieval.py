@@ -109,3 +109,9 @@ def test_references(tmp_path):
         p.write_text(json.dumps({"id": "q", "query": "a", "relevant": refs}))
         with pytest.raises(ValueError):
             bench.questions(p, {"a": "a"})
+
+
+def test_metrics():
+    result = bench.measure(["z", "b", "x"], ["a", "b"], 2)
+    assert result["recall"] == result["rr"] == 0.5
+    assert result["ndcg"] == pytest.approx(1 / (1 + math.log2(3)))
