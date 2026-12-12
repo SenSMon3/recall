@@ -115,3 +115,11 @@ def test_metrics():
     result = bench.measure(["z", "b", "x"], ["a", "b"], 2)
     assert result["recall"] == result["rr"] == 0.5
     assert result["ndcg"] == pytest.approx(1 / (1 + math.log2(3)))
+
+
+def test_cutoff():
+    assert bench.measure(["b", "a"], ["b", "a"], 1) == {
+        "recall": 0.5, "rr": 1, "ndcg": 1}
+    assert bench.measure([], ["b"], 3)["ndcg"] == 0
+    with pytest.raises(ValueError):
+        bench.measure([], ["b"], 0)
