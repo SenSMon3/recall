@@ -123,3 +123,10 @@ def test_cutoff():
     assert bench.measure([], ["b"], 3)["ndcg"] == 0
     with pytest.raises(ValueError):
         bench.measure([], ["b"], 0)
+
+
+def test_macro_average():
+    cases = {"1": {"query": "x", "relevant": ["a", "b"]},
+             "2": {"query": "y", "relevant": ["c"]}}
+    rows = bench.evaluate(lambda _: {"a": ["c"]}, cases, 1)
+    assert bench.summary(rows)["a"]["recall"] == 0.5
