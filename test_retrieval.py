@@ -130,3 +130,11 @@ def test_macro_average():
              "2": {"query": "y", "relevant": ["c"]}}
     rows = bench.evaluate(lambda _: {"a": ["c"]}, cases, 1)
     assert bench.summary(rows)["a"]["recall"] == 0.5
+
+
+def test_difference_order():
+    def runs(q):
+        return {"bm25": [q], "rrf": ["a" if q == "b" else "b"]}
+
+    cases = {c: {"query": c, "relevant": ["a"]} for c in ("b", "a")}
+    assert bench.differences(bench.evaluate(runs, cases, 1)) == [(-1, "a"), (1, "b")]
