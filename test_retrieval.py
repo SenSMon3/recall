@@ -138,3 +138,11 @@ def test_difference_order():
 
     cases = {c: {"query": c, "relevant": ["a"]} for c in ("b", "a")}
     assert bench.differences(bench.evaluate(runs, cases, 1)) == [(-1, "a"), (1, "b")]
+
+
+def test_failures():
+    docs = r.documents(ROOT / "docs.jsonl")
+    cases = bench.questions(ROOT / "queries.jsonl", docs)
+    rows = bench.evaluate(r.retriever(docs), cases, 3)
+    misses = {row["id"] for row in rows if not row["runs"]["rrf"]["recall"]}
+    assert misses == {"q13", "q14"}
