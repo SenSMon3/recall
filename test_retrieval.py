@@ -146,3 +146,15 @@ def test_failures():
     rows = bench.evaluate(r.retriever(docs), cases, 3)
     misses = {row["id"] for row in rows if not row["runs"]["rrf"]["recall"]}
     assert misses == {"q13", "q14"}
+
+
+def test_report(capsys):
+    bench.main(["--json"])
+    actual = json.loads(capsys.readouterr().out)
+    saved = json.loads((ROOT / "results.json").read_text("utf8"))
+    assert actual["k"] == saved["k"] == 3
+    for a, b in zip(actual["rows"], saved["rows"], strict=True):
+        assert a["id"] == b["id"]
+        for method, run in a["runs"].items():
+            assert run["top"] == b["runs"][method]["top"]
+            assert run["recall"] == pytest.approx(b["runs"][method]["recall"])
